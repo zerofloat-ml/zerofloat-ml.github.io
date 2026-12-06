@@ -17,7 +17,10 @@
   :root { color-scheme: light; --fg:#1a1a1a; --mut:#5c5c5c; --bg:#fbfbf9; --ac:#0b6e4f; --line:#e2e2dc; }
   :root[data-theme="dark"] { color-scheme: dark; --fg:#ececea; --mut:#a3a39e; --bg:#141414; --ac:#5fd3a8; --line:#2c2c2a; }
   body { transition: background .25s, color .25s; }
-  .tema { position:fixed; top:16px; right:16px; width:40px; height:40px; border:1px solid var(--line); border-radius:50%; background:var(--bg); color:var(--fg); cursor:pointer; display:grid; place-items:center; padding:0; }
+  .ust { position:fixed; top:16px; right:16px; display:flex; gap:8px; }
+  .dil { height:40px; min-width:40px; padding:0 10px; border:1px solid var(--line); border-radius:20px; background:var(--bg); color:var(--fg); cursor:pointer; font:600 13px ui-sans-serif,-apple-system,sans-serif; letter-spacing:.04em; }
+  .dil:hover { border-color:var(--mut); }
+  .tema { width:40px; height:40px; border:1px solid var(--line); border-radius:50%; background:var(--bg); color:var(--fg); cursor:pointer; display:grid; place-items:center; padding:0; }
   .tema:hover { border-color:var(--mut); }
   .tema svg { width:20px; height:20px; }
   .tema .ay { display:none; } :root[data-theme="dark"] .tema .gunes { display:none; } :root[data-theme="dark"] .tema .ay { display:block; }
@@ -38,34 +41,37 @@
   ul { list-style:none; padding:0; margin:0 0 40px; border-top:1px solid var(--line); }
   li { border-bottom:1px solid var(--line); padding:12px 0; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
   li span { color:var(--mut); }
+  li .yakinda { color:var(--fg); }
   a { color:var(--ac); text-decoration:none; } a:hover { text-decoration:underline; }
   footer { font-size:14px; color:var(--mut); }
 </style>
 </head>
 <body>
+<div class="ust"><button class="dil" id="dil" aria-label="Türkçe / English">TR</button>
 <button class="tema" id="tema" aria-label="Toggle light/dark theme" title="Toggle theme">
   <svg class="gunes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
   <svg class="ay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-</button>
+</button></div>
 <main>
   <img src="/zerofloat.svg" alt="" width="72" height="72" style="border-radius:16px;display:block;margin:0 0 20px">
   <h1>ZeroFloat</h1>
-  <p class="tag">Fully integer neural network training.</p>
-  <p>ZeroFloat trains language models entirely in integer arithmetic: the forward pass, the backward pass and the weight update rule all run without floating point. The goal is training that fits hardware with integer ALUs only, without FPUs.</p>
+  <p class="tag" data-tr="Tamamen tam sayı ile sinir ağı eğitimi.">Fully integer neural network training.</p>
+  <p data-tr="ZeroFloat, dil modellerini tamamen tam sayı aritmetiğiyle eğitir: ileri geçiş, geri geçiş ve ağırlık güncelleme kuralı kayan nokta olmadan çalışır. Amaç, FPU'su olmayan, yalnız tam sayı ALU'lu donanıma uyan bir eğitim.">ZeroFloat trains language models entirely in integer arithmetic: the forward pass, the backward pass and the weight update rule all run without floating point. The goal is training that fits hardware with integer ALUs only, without FPUs.</p>
   <div class="kod"><pre id="pip">pip install zerofloat</pre><button class="kopyala" id="kopyala" aria-label="Copy command" title="Copy">
     <svg class="kop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
     <svg class="tik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
   </button></div>
-  <p class="note">The PyPI package is a placeholder for now; the library will be released together with the next version of the paper.</p>
+  <p class="note" data-tr="PyPI paketi şimdilik yer tutucu; kütüphane makalenin bir sonraki sürümüyle birlikte yayımlanacak.">The PyPI package is a placeholder for now; the library will be released together with the next version of the paper.</p>
   <ul>
-    <li><a href="https://doi.org/10.5281/zenodo.23450385">Paper</a><span>Zenodo · doi:10.5281/zenodo.23450385</span></li>
-    <li><a href="https://github.com/okmen1306/zerofloat">Code</a><span>GitHub</span></li>
-    <li><a href="https://github.com/zerofloat-ml">GitHub organization</a><span>zerofloat-ml</span></li>
+    <li><a href="https://doi.org/10.5281/zenodo.23450385" data-tr="Makale">Paper</a><span>Zenodo · doi:10.5281/zenodo.23450385</span></li>
+    <li><span class="yakinda" data-tr="arXiv">arXiv</span><span data-tr="yakında">coming soon</span></li>
+    <li><a href="https://github.com/okmen1306/zerofloat" data-tr="Kod">Code</a><span>GitHub</span></li>
+    <li><a href="https://github.com/zerofloat-ml" data-tr="GitHub organizasyonu">GitHub organization</a><span>zerofloat-ml</span></li>
     <li><a href="https://huggingface.co/zerofloat">Hugging Face</a><span>zerofloat</span></li>
     <li><a href="https://pypi.org/project/zerofloat/">PyPI</a><span>zerofloat</span></li>
     <li><a href="https://x.com/zerofloat_ml">X</a><span>@zerofloat_ml</span></li>
   </ul>
-  <footer>ZeroFloat is a research method by <a href="https://www.linkedin.com/in/muhammed-okmen/">Muhammed Ökmen</a>.</footer>
+  <footer><span data-tr="ZeroFloat,">ZeroFloat is a research method by</span> <a href="https://www.linkedin.com/in/muhammed-okmen/">Muhammed Ökmen</a><span data-tr=" tarafından geliştirilen bir araştırma yöntemidir.">.</span></footer>
 </main>
 <script>
   document.getElementById("tema").onclick = function(){ var r = document.documentElement;
@@ -74,6 +80,14 @@
 <script>
   document.getElementById("kopyala").onclick = function(){ var b=this;
     navigator.clipboard.writeText(document.getElementById("pip").textContent).then(function(){ b.classList.add("ok"); b.title="Copied"; setTimeout(function(){ b.classList.remove("ok"); b.title="Copy"; },1500); }); };
+</script>
+<script>
+  (function(){ var els=[].slice.call(document.querySelectorAll("[data-tr]")); els.forEach(function(e){ e.dataset.en=e.textContent; });
+    var b=document.getElementById("dil");
+    function uygula(d){ els.forEach(function(e){ e.textContent = d==="tr" ? e.dataset.tr : e.dataset.en; });
+      document.documentElement.lang=d; b.textContent = d==="tr" ? "EN" : "TR"; document.getElementById("kopyala").title = d==="tr" ? "Kopyala" : "Copy"; localStorage.setItem("dil", d); }
+    var d=localStorage.getItem("dil") || ((navigator.language||"").slice(0,2)==="tr" ? "tr" : "en"); uygula(d);
+    b.onclick=function(){ uygula(document.documentElement.lang==="tr" ? "en" : "tr"); }; })();
 </script>
 </body>
 </html>
