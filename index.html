@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZeroFloat — fully integer neural network training</title>
+<link rel="icon" type="image/svg+xml" href="/zerofloat.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:image" content="https://zerofloat.org/zerofloat_400.png">
 <meta name="description" content="ZeroFloat: training language models entirely in integer arithmetic — forward pass, backward pass and weight update, with no floating point.">
 <script>
   (function(){ var t = localStorage.getItem("tema") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
@@ -39,6 +43,7 @@
   <svg class="ay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
 </button>
 <main>
+  <img src="/zerofloat.svg" alt="" width="72" height="72" style="border-radius:16px;display:block;margin:0 0 20px">
   <h1>ZeroFloat</h1>
   <p class="tag">Fully integer neural network training.</p>
   <p>ZeroFloat trains language models entirely in integer arithmetic: the forward pass, the backward pass and the weight update rule all run without floating point. The goal is training that fits hardware with integer ALUs only, without FPUs.</p>
