@@ -7,8 +7,40 @@
 <link rel="icon" type="image/svg+xml" href="/zerofloat.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="ZeroFloat: training language models entirely in integer arithmetic — forward pass, backward pass and weight update, with no floating point. Paper, code and PyPI package by Muhammed Ökmen.">
+<meta name="keywords" content="ZeroFloat, integer training, integer-only training, int8 training, low-precision training, no floating point, quantization, language models, FPU-free hardware">
+<meta name="author" content="Muhammed Ökmen">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://zerofloat.org/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZeroFloat">
+<meta property="og:title" content="ZeroFloat — fully integer neural network training">
+<meta property="og:description" content="Training language models entirely in integer arithmetic: forward pass, backward pass and weight update, with no floating point.">
+<meta property="og:url" content="https://zerofloat.org/">
 <meta property="og:image" content="https://zerofloat.org/zerofloat_400.png">
-<meta name="description" content="ZeroFloat: training language models entirely in integer arithmetic — forward pass, backward pass and weight update, with no floating point.">
+<meta property="og:image:width" content="400">
+<meta property="og:image:height" content="400">
+<meta property="og:image:alt" content="ZeroFloat logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@zerofloat_ml">
+<meta name="twitter:title" content="ZeroFloat — fully integer neural network training">
+<meta name="twitter:description" content="Training language models entirely in integer arithmetic, with no floating point.">
+<meta name="twitter:image" content="https://zerofloat.org/zerofloat_400.png">
+<meta name="theme-color" content="#141414">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","@id":"https://zerofloat.org/#website","url":"https://zerofloat.org/","name":"ZeroFloat","alternateName":["Zero Float","zerofloat.org"],"inLanguage":["en","tr"],"publisher":{"@id":"https://zerofloat.org/#org"}},
+ {"@type":"Organization","@id":"https://zerofloat.org/#org","name":"ZeroFloat","url":"https://zerofloat.org/","logo":"https://zerofloat.org/zerofloat_400.png","description":"Fully integer neural network training: forward, backward and update without floating point.","founder":{"@id":"https://zerofloat.org/#author"},
+  "sameAs":["https://github.com/zerofloat-ml","https://github.com/okmen1306/zerofloat","https://huggingface.co/zerofloat","https://pypi.org/project/zerofloat/","https://x.com/zerofloat_ml","https://doi.org/10.5281/zenodo.23450385"]},
+ {"@type":"Person","@id":"https://zerofloat.org/#author","name":"Muhammed Ökmen","sameAs":["https://www.linkedin.com/in/muhammed-okmen/","https://github.com/okmen1306"]},
+ {"@type":"SoftwareSourceCode","name":"ZeroFloat","description":"Fully integer training of language models: forward pass, backward pass and weight update in integer arithmetic.","codeRepository":"https://github.com/okmen1306/zerofloat","programmingLanguage":"Python","author":{"@id":"https://zerofloat.org/#author"},"url":"https://zerofloat.org/"},
+ {"@type":"ScholarlyArticle","name":"ZeroFloat","url":"https://doi.org/10.5281/zenodo.23450385","identifier":"doi:10.5281/zenodo.23450385","author":{"@id":"https://zerofloat.org/#author"},"about":["integer-only training","low-precision training","language models"]},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"What is ZeroFloat?","acceptedAnswer":{"@type":"Answer","text":"ZeroFloat is a method for training neural networks, including language models, entirely in integer arithmetic: the forward pass, the backward pass and the weight update all run without floating point."}},
+  {"@type":"Question","name":"Why train without floating point?","acceptedAnswer":{"@type":"Answer","text":"Integer arithmetic units are smaller, cheaper and more energy efficient than floating-point units. Training that needs only integer ALUs can run on hardware without FPUs."}},
+  {"@type":"Question","name":"Who develops ZeroFloat?","acceptedAnswer":{"@type":"Answer","text":"ZeroFloat is a research method developed by Muhammed Ökmen. The paper is on Zenodo (doi:10.5281/zenodo.23450385) and the code is on GitHub."}}]}
+]}
+</script>
 <script>
   (function(){ var t = localStorage.getItem("tema") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     document.documentElement.dataset.theme = t; })();
@@ -37,6 +69,7 @@
   .kopyala:hover { color:var(--fg); background:var(--line); }
   .kopyala svg { width:18px; height:18px; }
   .kopyala .tik { display:none; } .kopyala.ok .tik { display:block; color:var(--ac); } .kopyala.ok .kop { display:none; }
+  h2 { font-size:20px; margin:28px 0 8px; }
   .note { font-size:14px; color:var(--mut); margin:0 0 32px; }
   ul { list-style:none; padding:0; margin:0 0 40px; border-top:1px solid var(--line); }
   li { border-bottom:1px solid var(--line); padding:12px 0; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
@@ -62,6 +95,10 @@
     <svg class="tik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
   </button></div>
   <p class="note" data-tr="PyPI paketi şimdilik yer tutucu; kütüphane makalenin bir sonraki sürümüyle birlikte yayımlanacak.">The PyPI package is a placeholder for now; the library will be released together with the next version of the paper.</p>
+  <h2 data-tr="ZeroFloat nedir?">What is ZeroFloat?</h2>
+  <p data-tr="ZeroFloat, sinir ağlarını ve dil modellerini baştan sona tam sayı aritmetiğiyle eğiten bir yöntemdir. Ağırlıklar, aktivasyonlar, gradyanlar ve optimizer durumu tam sayı olarak tutulur; eğitim boyunca hiçbir kayan nokta işlemi yapılmaz.">ZeroFloat is a method for training neural networks and language models end to end in integer arithmetic. Weights, activations, gradients and optimizer state are kept as integers; no floating-point operation is performed during training.</p>
+  <h2 data-tr="Neden kayan nokta olmadan?">Why without floating point?</h2>
+  <p data-tr="Tam sayı birimleri kayan nokta birimlerinden daha küçük, daha ucuz ve daha az enerji harcar. Yalnız tam sayı ALU'su gerektiren bir eğitim, FPU'su olmayan çiplerde ve uç cihazlarda da çalışabilir.">Integer units are smaller, cheaper and use less energy than floating-point units. Training that needs only integer ALUs can also run on chips and edge devices without FPUs.</p>
   <ul>
     <li><a href="https://doi.org/10.5281/zenodo.23450385" data-tr="Makale">Paper</a><span>Zenodo · doi:10.5281/zenodo.23450385</span></li>
     <li><span class="yakinda" data-tr="arXiv">arXiv</span><span data-tr="yakında">coming soon</span></li>

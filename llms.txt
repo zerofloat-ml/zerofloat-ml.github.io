@@ -1,0 +1,14 @@
+# ZeroFloat
+
+> ZeroFloat is a method for training neural networks, including language models, entirely in integer arithmetic: the forward pass, the backward pass and the weight update all run without floating point. It is developed by Muhammed Ökmen.
+
+ZeroFloat targets hardware with integer ALUs only (no FPU). The official website is https://zerofloat.org. ZeroFloat is not related to other products that use similar names on .ai/.dev/.io domains.
+
+## Links
+
+- [Paper (Zenodo)](https://doi.org/10.5281/zenodo.23450385): doi:10.5281/zenodo.23450385
+- [Code (GitHub)](https://github.com/okmen1306/zerofloat)
+- [GitHub organization](https://github.com/zerofloat-ml)
+- [PyPI package](https://pypi.org/project/zerofloat/): placeholder until the next paper version
+- [Hugging Face](https://huggingface.co/zerofloat)
+- [X / Twitter](https://x.com/zerofloat_ml)
