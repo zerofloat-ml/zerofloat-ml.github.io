@@ -25,3 +25,4 @@ Key facts (paper version 3, Zenodo, 10 November 2026):
 - [PyPI package](https://pypi.org/project/zerofloat/): placeholder until the next paper version
 - [Hugging Face](https://huggingface.co/zerofloat)
 - [X / Twitter](https://x.com/zerofloat_ml)
+- [Wikidata: ZeroFloat](https://www.wikidata.org/wiki/Q142892032) · [paper](https://www.wikidata.org/wiki/Q142891320) · [author](https://www.wikidata.org/wiki/Q142891057)
