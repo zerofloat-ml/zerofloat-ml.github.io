@@ -1,13 +1,26 @@
 # ZeroFloat
 
-> ZeroFloat is a method for training neural networks, including language models, entirely in integer arithmetic: the forward pass, the backward pass and the weight update all run without floating point. It is developed by Muhammed Ökmen.
+> ZeroFloat is a method for training neural networks, including transformer language models, entirely in integer arithmetic: the forward pass, the backward pass and the weight update all run without floating point. There is no floating-point master copy of the weights. ZeroFloat was created by Muhammed Ökmen (Ankara Bilim University, ORCID 0009-0002-9709-966X). The official website is https://zerofloat.org.
 
-ZeroFloat targets hardware with integer ALUs only (no FPU). The official website is https://zerofloat.org. ZeroFloat is not related to other products that use similar names on .ai/.dev/.io domains.
+ZeroFloat targets hardware with integer ALUs only (no FPU). It is a machine learning research project and is not related to other products or people that use similar names (the Zero Float yachting supplier at zerofloat.com, the Zerofloat music artist, the Zero Float trading community, or the zerofloat project-controls consultancy).
+
+Key facts (paper version 3, Zenodo, 10 November 2026):
+- Weights are int8 with a per-tensor power-of-two scale; activations are fixed point; matrix products are 8-bit integer; RMSNorm uses an integer square root; attention uses an integer base-2 softmax.
+- The optimizer is an integer, Adafactor-like rule with log2 gradient magnitudes, a factored integer second moment and an integer residual accumulator that moves weights by whole int8 steps.
+- Against a tuned AdamW baseline: better in short runs at 0.8M, 10.7M and 85M parameters; +0.016 bits/char at 1.0B in long runs (2.151 vs. 2.135). Peak training memory at 1B: 11.2 GB vs. 20.2 GB for AdamW.
+
+## Pages
+
+- [How it works](https://zerofloat.org/how-it-works/): integer forward pass, backward pass and optimizer
+- [Paper](https://zerofloat.org/paper/): abstract, results, limitations and citation
+- [FAQ](https://zerofloat.org/faq/): what ZeroFloat is, comparison with INT8/FP8 training and AdamW, hardware, citation
+- [Author](https://zerofloat.org/author/): Muhammed Ökmen
 
 ## Links
 
 - [Paper (Zenodo)](https://doi.org/10.5281/zenodo.23450385): doi:10.5281/zenodo.23450385
-- [Code (GitHub)](https://github.com/okmen1306/zerofloat)
+- [Paper PDF](https://zenodo.org/records/24114219/files/zerofloat.pdf)
+- [Code (GitHub)](https://github.com/okmen1306/zerofloat): Apache-2.0
 - [GitHub organization](https://github.com/zerofloat-ml)
 - [PyPI package](https://pypi.org/project/zerofloat/): placeholder until the next paper version
 - [Hugging Face](https://huggingface.co/zerofloat)

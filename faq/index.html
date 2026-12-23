@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZeroFloat FAQ — integer-only neural network training</title>
+<meta name="description" content="Frequently asked questions about ZeroFloat, the fully integer neural network training method by Muhammed Ökmen: what it is, how it differs from INT8/FP8 training, results vs. AdamW, hardware and citation.">
+<meta name="author" content="Muhammed Ökmen">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://zerofloat.org/faq/">
+<link rel="icon" type="image/svg+xml" href="/zerofloat.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZeroFloat">
+<meta property="og:title" content="ZeroFloat FAQ — integer-only neural network training">
+<meta property="og:description" content="Frequently asked questions about ZeroFloat, the fully integer neural network training method by Muhammed Ökmen: what it is, how it differs from INT8/FP8 training, results vs. AdamW, hardware and citation.">
+<meta property="og:url" content="https://zerofloat.org/faq/">
+<meta property="og:image" content="https://zerofloat.org/zerofloat_400.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@zerofloat_ml">
+<meta name="theme-color" content="#141414">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is ZeroFloat?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ZeroFloat is a method for training neural networks, including transformer language models, entirely in integer arithmetic. The forward pass, the backward pass and the weight update all run without floating point. It was developed by Muhammed Ökmen and its official website is zerofloat.org."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who created ZeroFloat?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ZeroFloat was created by Muhammed Ökmen (Ankara Bilim University, ORCID 0009-0002-9709-966X). The method, ideas and analysis are his."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is ZeroFloat related to Zero Float yacht supplies, the Zerofloat music artist or Zero Float trading?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. ZeroFloat (zerofloat.org) is a machine learning research project about integer-only neural network training. It is not related to the Zero Float marine and yachting supplier (zerofloat.com), the Zero Float trading community or academy, the Zerofloat electronic music artist, or the zerofloat project-controls consultancy in Australia."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is ZeroFloat different from quantization-aware training, INT8 or FP8 training?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Low-precision training methods such as FP8 or INT8 training normally keep a floating-point master copy of the weights and floating-point optimizer state, and compute softmax and normalization in floating point. ZeroFloat has no floating-point master copy and no floating-point operation anywhere in training: weights are int8, the optimizer state is integer, and softmax and RMSNorm are integer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does ZeroFloat compare with AdamW?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In the paper (version 3), against a tuned AdamW baseline, ZeroFloat is better in short runs at 0.8M, 10.7M and 85M parameters, close in a long 10.7M run, and slightly worse at 1.0B parameters (+0.016 bits/char in long runs, 2.151 vs. 2.135). At 1B it uses about half the peak training memory (11.2 GB vs. 20.2 GB)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What hardware can run ZeroFloat?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ZeroFloat needs only integer arithmetic, so it targets hardware with integer ALUs and no floating-point unit, such as low-cost accelerators, microcontrollers and edge devices. The reference implementation runs on GPUs and TPUs."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is ZeroFloat open source?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The code is released under the Apache-2.0 license on GitHub (github.com/okmen1306/zerofloat) and the paper text under CC BY 4.0 on Zenodo. A pip package named zerofloat is reserved on PyPI and will be released with the next version of the paper."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where is the ZeroFloat paper?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The paper “ZeroFloat: Fully Integer Training of Language Models up to 1B Parameters” is on Zenodo with DOI 10.5281/zenodo.23450385. An arXiv version is coming soon."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I cite ZeroFloat?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ökmen, M. (2026). ZeroFloat: Fully Integer Training of Language Models up to 1B Parameters (Version 3). Zenodo. https://doi.org/10.5281/zenodo.23450385"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ZeroFloat",
+     "item": "https://zerofloat.org/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "ZeroFloat FAQ",
+     "item": "https://zerofloat.org/faq/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script>(function(){ var t = localStorage.getItem("tema") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.dataset.theme = t; })();</script>
+<style>
+  :root { color-scheme: light; --fg:#1a1a1a; --mut:#5c5c5c; --bg:#fbfbf9; --ac:#0b6e4f; --line:#e2e2dc; }
+  :root[data-theme="dark"] { color-scheme: dark; --fg:#ececea; --mut:#a3a39e; --bg:#141414; --ac:#5fd3a8; --line:#2c2c2a; }
+  body { transition: background .25s, color .25s; }
+  .ust { position:fixed; top:16px; right:16px; display:flex; gap:8px; }
+  .dil { height:40px; min-width:40px; padding:0 10px; border:1px solid var(--line); border-radius:20px; background:var(--bg); color:var(--fg); cursor:pointer; font:600 13px ui-sans-serif,-apple-system,sans-serif; letter-spacing:.04em; }
+  .dil:hover { border-color:var(--mut); }
+  .tema { width:40px; height:40px; border:1px solid var(--line); border-radius:50%; background:var(--bg); color:var(--fg); cursor:pointer; display:grid; place-items:center; padding:0; }
+  .tema:hover { border-color:var(--mut); }
+  .tema svg { width:20px; height:20px; }
+  .tema .ay { display:none; } :root[data-theme="dark"] .tema .gunes { display:none; } :root[data-theme="dark"] .tema .ay { display:block; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:680px; margin:0 auto; padding:72px 24px 48px; }
+  h1 { font-size:44px; letter-spacing:-0.02em; margin:0 0 8px; }
+  .tag { font-size:20px; color:var(--mut); margin:0 0 36px; }
+  p { margin:0 0 18px; }
+  code, pre { font:15px ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .kod { position:relative; margin:0 0 6px; }
+  pre { background:transparent; border:1px solid var(--line); border-radius:8px; padding:12px 52px 12px 16px; margin:0; overflow-x:auto; }
+  .kopyala { position:absolute; top:50%; right:8px; transform:translateY(-50%); width:34px; height:34px; border:0; border-radius:6px; background:transparent; color:var(--mut); cursor:pointer; display:grid; place-items:center; padding:0; }
+  .kopyala:hover { color:var(--fg); background:var(--line); }
+  .kopyala svg { width:18px; height:18px; }
+  .kopyala .tik { display:none; } .kopyala.ok .tik { display:block; color:var(--ac); } .kopyala.ok .kop { display:none; }
+  h2 { font-size:20px; margin:28px 0 8px; }
+  .note { font-size:14px; color:var(--mut); margin:0 0 32px; }
+  ul { list-style:none; padding:0; margin:0 0 40px; border-top:1px solid var(--line); }
+  li { border-bottom:1px solid var(--line); padding:12px 0; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  li span { color:var(--mut); }
+  li .yakinda { color:var(--fg); }
+  a { color:var(--ac); text-decoration:none; } a:hover { text-decoration:underline; }
+  footer { font-size:14px; color:var(--mut); }
+
+  nav.ust-nav { display:flex; gap:18px; flex-wrap:wrap; font-size:15px; margin:0 0 40px; }
+  nav.ust-nav a { color:var(--mut); } nav.ust-nav a[aria-current] { color:var(--fg); font-weight:600; }
+  h1.alt { font-size:34px; }
+  ol, .liste { margin:0 0 18px; padding-left:22px; border:0; }
+  .liste li, ol li { display:list-item; border:0; padding:2px 0; list-style:disc; }
+  ol li { list-style:decimal; }
+  table { border-collapse:collapse; width:100%; margin:0 0 18px; font-size:15px; }
+  th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; }
+  pre.bib { white-space:pre-wrap; padding:12px 16px; font-size:13px; }
+  dt { font-weight:600; margin-top:18px; } dd { margin:4px 0 0; }
+</style>
+</head>
+<body>
+<main>
+<nav class="ust-nav" aria-label="ZeroFloat"><a href="/">Home</a> <a href="/how-it-works/">How it works</a> <a href="/paper/">Paper</a> <a href="/faq/" aria-current="page">FAQ</a> <a href="/author/">Author</a></nav>
+<h1 class="alt">ZeroFloat — frequently asked questions</h1>
+<dl>
+<dt>What is ZeroFloat?</dt><dd>ZeroFloat is a method for training neural networks, including transformer language models, entirely in integer arithmetic. The forward pass, the backward pass and the weight update all run without floating point. It was developed by Muhammed Ökmen and its official website is zerofloat.org.</dd>
+<dt>Who created ZeroFloat?</dt><dd>ZeroFloat was created by Muhammed Ökmen (Ankara Bilim University, ORCID 0009-0002-9709-966X). The method, ideas and analysis are his.</dd>
+<dt>Is ZeroFloat related to Zero Float yacht supplies, the Zerofloat music artist or Zero Float trading?</dt><dd>No. ZeroFloat (zerofloat.org) is a machine learning research project about integer-only neural network training. It is not related to the Zero Float marine and yachting supplier (zerofloat.com), the Zero Float trading community or academy, the Zerofloat electronic music artist, or the zerofloat project-controls consultancy in Australia.</dd>
+<dt>How is ZeroFloat different from quantization-aware training, INT8 or FP8 training?</dt><dd>Low-precision training methods such as FP8 or INT8 training normally keep a floating-point master copy of the weights and floating-point optimizer state, and compute softmax and normalization in floating point. ZeroFloat has no floating-point master copy and no floating-point operation anywhere in training: weights are int8, the optimizer state is integer, and softmax and RMSNorm are integer.</dd>
+<dt>How does ZeroFloat compare with AdamW?</dt><dd>In the paper (version 3), against a tuned AdamW baseline, ZeroFloat is better in short runs at 0.8M, 10.7M and 85M parameters, close in a long 10.7M run, and slightly worse at 1.0B parameters (+0.016 bits/char in long runs, 2.151 vs. 2.135). At 1B it uses about half the peak training memory (11.2 GB vs. 20.2 GB).</dd>
+<dt>What hardware can run ZeroFloat?</dt><dd>ZeroFloat needs only integer arithmetic, so it targets hardware with integer ALUs and no floating-point unit, such as low-cost accelerators, microcontrollers and edge devices. The reference implementation runs on GPUs and TPUs.</dd>
+<dt>Is ZeroFloat open source?</dt><dd>Yes. The code is released under the Apache-2.0 license on GitHub (github.com/okmen1306/zerofloat) and the paper text under CC BY 4.0 on Zenodo. A pip package named zerofloat is reserved on PyPI and will be released with the next version of the paper.</dd>
+<dt>Where is the ZeroFloat paper?</dt><dd>The paper “ZeroFloat: Fully Integer Training of Language Models up to 1B Parameters” is on Zenodo with DOI 10.5281/zenodo.23450385. An arXiv version is coming soon.</dd>
+<dt>How do I cite ZeroFloat?</dt><dd>Ökmen, M. (2026). ZeroFloat: Fully Integer Training of Language Models up to 1B Parameters (Version 3). Zenodo. https://doi.org/10.5281/zenodo.23450385</dd>
+</dl>
+
+<footer><p>ZeroFloat is a research method by <a href="/author/">Muhammed Ökmen</a>. Text CC BY 4.0, code Apache-2.0. <a href="https://zerofloat.org/">zerofloat.org</a> is the official website of ZeroFloat.</p></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How ZeroFloat works — integer forward pass, backward pass and optimizer</title>
+<meta name="description" content="How ZeroFloat trains neural networks without floating point: int8 weights, 8-bit integer matrix products, integer RMSNorm, base-2 integer softmax and an integer adaptive optimizer with a residual accumulator.">
+<meta name="author" content="Muhammed Ökmen">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://zerofloat.org/how-it-works/">
+<link rel="icon" type="image/svg+xml" href="/zerofloat.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZeroFloat">
+<meta property="og:title" content="How ZeroFloat works — integer forward pass, backward pass and optimizer">
+<meta property="og:description" content="How ZeroFloat trains neural networks without floating point: int8 weights, 8-bit integer matrix products, integer RMSNorm, base-2 integer softmax and an integer adaptive optimizer with a residual accumulator.">
+<meta property="og:url" content="https://zerofloat.org/how-it-works/">
+<meta property="og:image" content="https://zerofloat.org/zerofloat_400.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@zerofloat_ml">
+<meta name="theme-color" content="#141414">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "How ZeroFloat works",
+   "author": {
+    "@id": "https://zerofloat.org/#author"
+   },
+   "about": {
+    "@id": "https://zerofloat.org/#software"
+   },
+   "isBasedOn": {
+    "@id": "https://zerofloat.org/paper/#article"
+   },
+   "url": "https://zerofloat.org/how-it-works/",
+   "inLanguage": "en",
+   "datePublished": "2026-12-23"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "ZeroFloat",
+     "item": "https://zerofloat.org/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "How ZeroFloat works",
+     "item": "https://zerofloat.org/how-it-works/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script>(function(){ var t = localStorage.getItem("tema") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.dataset.theme = t; })();</script>
+<style>
+  :root { color-scheme: light; --fg:#1a1a1a; --mut:#5c5c5c; --bg:#fbfbf9; --ac:#0b6e4f; --line:#e2e2dc; }
+  :root[data-theme="dark"] { color-scheme: dark; --fg:#ececea; --mut:#a3a39e; --bg:#141414; --ac:#5fd3a8; --line:#2c2c2a; }
+  body { transition: background .25s, color .25s; }
+  .ust { position:fixed; top:16px; right:16px; display:flex; gap:8px; }
+  .dil { height:40px; min-width:40px; padding:0 10px; border:1px solid var(--line); border-radius:20px; background:var(--bg); color:var(--fg); cursor:pointer; font:600 13px ui-sans-serif,-apple-system,sans-serif; letter-spacing:.04em; }
+  .dil:hover { border-color:var(--mut); }
+  .tema { width:40px; height:40px; border:1px solid var(--line); border-radius:50%; background:var(--bg); color:var(--fg); cursor:pointer; display:grid; place-items:center; padding:0; }
+  .tema:hover { border-color:var(--mut); }
+  .tema svg { width:20px; height:20px; }
+  .tema .ay { display:none; } :root[data-theme="dark"] .tema .gunes { display:none; } :root[data-theme="dark"] .tema .ay { display:block; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:680px; margin:0 auto; padding:72px 24px 48px; }
+  h1 { font-size:44px; letter-spacing:-0.02em; margin:0 0 8px; }
+  .tag { font-size:20px; color:var(--mut); margin:0 0 36px; }
+  p { margin:0 0 18px; }
+  code, pre { font:15px ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .kod { position:relative; margin:0 0 6px; }
+  pre { background:transparent; border:1px solid var(--line); border-radius:8px; padding:12px 52px 12px 16px; margin:0; overflow-x:auto; }
+  .kopyala { position:absolute; top:50%; right:8px; transform:translateY(-50%); width:34px; height:34px; border:0; border-radius:6px; background:transparent; color:var(--mut); cursor:pointer; display:grid; place-items:center; padding:0; }
+  .kopyala:hover { color:var(--fg); background:var(--line); }
+  .kopyala svg { width:18px; height:18px; }
+  .kopyala .tik { display:none; } .kopyala.ok .tik { display:block; color:var(--ac); } .kopyala.ok .kop { display:none; }
+  h2 { font-size:20px; margin:28px 0 8px; }
+  .note { font-size:14px; color:var(--mut); margin:0 0 32px; }
+  ul { list-style:none; padding:0; margin:0 0 40px; border-top:1px solid var(--line); }
+  li { border-bottom:1px solid var(--line); padding:12px 0; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  li span { color:var(--mut); }
+  li .yakinda { color:var(--fg); }
+  a { color:var(--ac); text-decoration:none; } a:hover { text-decoration:underline; }
+  footer { font-size:14px; color:var(--mut); }
+
+  nav.ust-nav { display:flex; gap:18px; flex-wrap:wrap; font-size:15px; margin:0 0 40px; }
+  nav.ust-nav a { color:var(--mut); } nav.ust-nav a[aria-current] { color:var(--fg); font-weight:600; }
+  h1.alt { font-size:34px; }
+  ol, .liste { margin:0 0 18px; padding-left:22px; border:0; }
+  .liste li, ol li { display:list-item; border:0; padding:2px 0; list-style:disc; }
+  ol li { list-style:decimal; }
+  table { border-collapse:collapse; width:100%; margin:0 0 18px; font-size:15px; }
+  th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; }
+  pre.bib { white-space:pre-wrap; padding:12px 16px; font-size:13px; }
+  dt { font-weight:600; margin-top:18px; } dd { margin:4px 0 0; }
+</style>
+</head>
+<body>
+<main>
+<nav class="ust-nav" aria-label="ZeroFloat"><a href="/">Home</a> <a href="/how-it-works/" aria-current="page">How it works</a> <a href="/paper/">Paper</a> <a href="/faq/">FAQ</a> <a href="/author/">Author</a></nav>
+<h1 class="alt">How ZeroFloat works</h1>
+<p class="tag">Every training operation is integer arithmetic: forward pass, backward pass and weight update.</p>
+<p>ZeroFloat trains decoder-only transformer language models from scratch without any floating-point operation during training. This page summarizes the method described in the <a href="/paper/">ZeroFloat paper</a>.</p>
+<h2>Number formats</h2>
+<p>Each weight tensor is stored as int8 in [−127, 127] with a per-tensor power-of-two scale chosen once at initialization. There is no floating-point master copy of the weights. Activations are fixed point with 8 fractional bits.</p>
+<h2>Integer matrix products</h2>
+<p>Before every matrix product, each operand is reduced to 8 bits along the contraction axis with a power-of-two scale: round-to-nearest in the forward pass and stochastic rounding in the backward pass. The products are exact integers.</p>
+<h2>Integer RMSNorm</h2>
+<p>Normalization uses an integer square root computed by Newton iteration. The backward pass uses the exact integer Jacobian with the same rounding.</p>
+<h2>Integer softmax</h2>
+<p>Attention scores are multiplied by 1477/1024 ≈ 1/ln 2, so that a base-2 softmax has the same temperature as the usual base-e softmax. Powers of two are evaluated in 12-bit (attention) or 16-bit (loss) fixed point and normalized by the integer row sum. A temperature mismatch here was the cause of a training divergence at 1B parameters before it was fixed.</p>
+<h2>Integer adaptive optimizer</h2>
+<p>The update rule is integer and Adafactor-like:</p>
+<ul class="liste">
+<li>gradient magnitudes are quantized to powers of two (log2 domain);</li>
+<li>a factored (row × column) second moment is tracked with integer moving averages;</li>
+<li>the normalized step is added to an integer residual accumulator;</li>
+<li>when the accumulator crosses a threshold, the weight moves by whole int8 steps and the accumulator keeps the remainder.</li>
+</ul>
+<p>The threshold plays the role of an inverse learning rate and follows a cosine schedule. Persistent optimizer state is about 5 bytes per parameter (int8 weight + int32 accumulator), compared with about 12 bytes for AdamW. The residual accumulator is a form of error feedback; the factored second moment follows Adafactor.</p>
+<h2>Why integer-only training?</h2>
+<p>Integer arithmetic units are smaller, cheaper and use less energy than floating-point units. Training that needs only integer ALUs can run on chips and edge devices that have no floating-point unit (FPU).</p>
+<p><a href="/paper/">Read the paper</a> · <a href="https://github.com/okmen1306/zerofloat">Code on GitHub</a> · <a href="/faq/">FAQ</a></p>
+
+<footer><p>ZeroFloat is a research method by <a href="/author/">Muhammed Ökmen</a>. Text CC BY 4.0, code Apache-2.0. <a href="https://zerofloat.org/">zerofloat.org</a> is the official website of ZeroFloat.</p></footer>
+</main>
+</body>
+</html>
